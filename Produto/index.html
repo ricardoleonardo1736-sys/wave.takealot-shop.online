@@ -2224,7 +2224,7 @@
         </svg>
       </button>
 
-    <a
+ <a
   id="addToCartBtn"
   href="checkout.html?color=Black"
   class="add-btn"
@@ -2239,7 +2239,7 @@
     <circle cx="18" cy="20" r="1"></circle>
   </svg>
   Add to Cart
-</button>
+</a>
 
   </footer>
 
@@ -2319,6 +2319,58 @@ if(box){
 
 // inicializa
 setActive(0);
+
+// ===== Color selector =====
+const colorImageSets = {
+  "Black":       ["p1.png","p2.png","p3.png","p4.png","p5.png"],
+  "Cream":       ["91eYg.jpg","91eYg.jpg","91eYg.jpg","91eYg.jpg","91eYg.jpg"],
+  "Pastel Blue": ["MV1XU.jpg","MV1XU.jpg","MV1XU.jpg","MV1XU.jpg","MV1XU.jpg"],
+  "Pink":        ["v40kB.jpg","v40kB.jpg","v40kB.jpg","v40kB.jpg","v40kB.jpg"],
+  "Mint Green":  ["WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg"],
+};
+
+let selectedColor = "Black";
+const colorNameLabel = document.getElementById("colorNameLabel");
+const productTitle  = document.getElementById("productTitle");
+const addToCartBtn  = document.getElementById("addToCartBtn");
+
+function updateCheckoutLink(color) {
+  if (!addToCartBtn) return;
+
+  const params = new URLSearchParams(window.location.search);
+  params.delete("color");
+  const colorParam = "color=" + encodeURIComponent(color);
+  const trackingParams = params.toString();
+
+  addToCartBtn.href = "checkout.html?" + colorParam +
+    (trackingParams ? "&" + trackingParams : "");
+}
+
+updateCheckoutLink(selectedColor);
+
+function updateColor(color) {
+  selectedColor = color;
+  if(colorNameLabel) colorNameLabel.innerText = color;
+
+  if(productTitle)
+    productTitle.innerText =
+      "Smeg 3-Piece Breakfast Set 2-Slice Toaster, 1.7L Kettle & Blender - " + color;
+
+  if(colorImageSets[color]) {
+    images.splice(0, images.length, ...colorImageSets[color]);
+    setActive(0);
+  }
+
+  updateCheckoutLink(color);
+}
+
+document.querySelectorAll(".color-swatch").forEach(swatch => {
+  swatch.addEventListener("click", () => {
+    document.querySelectorAll(".color-swatch").forEach(s => s.classList.remove("selected"));
+    swatch.classList.add("selected");
+    updateColor(swatch.dataset.color);
+  });
+});
 
     // === Expand modal ===
     const expandBtn = document.getElementById("expandBtn");
