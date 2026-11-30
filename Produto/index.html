@@ -2342,7 +2342,7 @@ function updateCheckoutLink(color) {
   const colorParam = "color=" + encodeURIComponent(color);
   const trackingParams = params.toString();
 
-  addToCartBtn.href = "checkout.html?" + colorParam +
+  addToCartBtn.href = "/checkout.html?" + colorParam +
     (trackingParams ? "&" + trackingParams : "");
 }
 
