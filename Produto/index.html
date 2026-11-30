@@ -2226,7 +2226,7 @@
 
  <a
   id="addToCartBtn"
-  href="/checkout/index.html"
+  href="/checkout/index.html?color=Black"
   class="add-btn"
   aria-label="Add to Cart"
   target="_blank"
@@ -2342,7 +2342,7 @@ function updateCheckoutLink(color) {
   const colorParam = "color=" + encodeURIComponent(color);
   const trackingParams = params.toString();
 
-  addToCartBtn.href = "/checkout.html?" + colorParam +
+  addToCartBtn.href = "/checkout/index.html?" + colorParam +
     (trackingParams ? "&" + trackingParams : "");
 }
 
